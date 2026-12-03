@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Noto Sans KR", sans-serif;
+        background: #edf3f9;
+      }
+
+      /* 신청 카드 */
+      body > div {
+        width: 420px;
+        padding: 45px 40px;
+        background: #fff;
+        border-radius: 16px;
+        border: 1px solid #e5edf5;
+        box-shadow: 0 20px 50px rgba(31, 57, 88, 0.08);
+      }
+
+      /* 제목 */
+      h2 {
+        font-size: 27px;
+        font-weight: 800;
+        color: #142d4e;
+        margin-bottom: 38px;
+        text-align: center;
+        letter-spacing: -1.2px;
+      }
+
+      /* 입력 영역 */
+      body > div > div {
+        margin-bottom: 25px;
+      }
+
+      /* 라벨 */
+      label {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        color: #344b66;
+        margin-bottom: 10px;
+      }
+
+      /* 입력창 */
+      input,
+      select {
+        width: 100%;
+        height: 50px;
+        padding: 0 15px;
+        border: 1px solid #dce5ef;
+        border-radius: 9px;
+        background: #f8fafc;
+        color: #243b53;
+        font-size: 15px;
+        outline: none;
+        transition: 0.2s;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: #3285d8;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(50, 133, 216, 0.1);
+      }
+
+      /* 버튼 */
+      button {
+        width: 100%;
+        height: 52px;
+        margin-top: 12px;
+        border: none;
+        border-radius: 9px;
+        background: #246bb3;
+        color: white;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.25s;
+      }
+
+      button:hover {
+        background: #174f8c;
+        box-shadow: 0 6px 16px rgba(36, 107, 179, 0.2);
+      }
+
+      button:active {
+        transform: scale(0.98);
+      }
+
+      @media (max-width: 480px) {
+        body > div {
+          width: 90%;
+          padding: 35px 25px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h2>동아리 신청하기</h2>
+      <div>
+        <label for=""> 학생 이름 </label>
+        <input type="text" name="" id="studentName" />
+      </div>
+
+      <div>
+        <label for=""> 동아리 선택 </label>
+        <select name="" id="clubSelect"></select>
+      </div>
+
+      <button id="applyBtn">신청 제출</button>
+    </div>
+
+    <script>
+      // 1. 연동
+      const studentName = document.getElementById("studentName");
+      const clubSelect = document.getElementById("clubSelect");
+      const applyBtn = document.getElementById("applyBtn");
+
+      const url = "https://localhost:3000/club";
+
+      // 2. 이벤트 핸들러
+      applyBtn.addEventListener("click", () => {
+        applyAction();
+      });
+
+      // 3. 화면에 select 뿌리기
+      function loadPage(url) {
+        let trTags = [
+          "<option value = ''> ----- 동아리를 선택하세요 ----- </options",
+        ];
+        fetch(url)
+          .then((response) => response.json())
+          .then((json) => {});
+      }
+    </script>
+  </body>
+</html>
